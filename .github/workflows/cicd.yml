@@ -4,13 +4,13 @@ name: HTML CI/CD Pipeline
 on:
   push:
     branches: [main]
+    paths: ['**.html']   # only run when an HTML file changes
 
 permissions:
   contents: read
 
 jobs:
-  # CI: check the webpage
-  ci-test:
+  ci-html:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -21,9 +21,8 @@ jobs:
         with:
           root: .
 
-  # CD: deploy to GitHub Pages
   cd-deploy:
-    needs: ci-test   # only runs if ci-test passes
+    needs: ci-html   # only runs if ci-html passes
     runs-on: ubuntu-latest
     permissions:
       contents: read
